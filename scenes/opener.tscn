@@ -1,51 +1,233 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/backdrop.gd" id="2_backdrop"]
+[ext_resource type="Script" path="res://scripts/platform_icon.gd" id="3_icon"]
+[ext_resource type="Script" path="res://scripts/device_mock.gd" id="4_mock"]
+[ext_resource type="Script" path="res://scripts/veil.gd" id="5_veil"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="6_body"]
+[ext_resource type="FontFile" path="res://assets/font_monogram/monogram.ttf" id="7_title"]
 
 [node name="Opener" type="Node2D"]
 script = ExtResource("1_opener")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
 
-[node name="Field" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
-color = Color(0.12, 0.14, 0.18, 1)
+[node name="Field" type="Node2D" parent="."]
+script = ExtResource("2_backdrop")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 28.0
+offset_right = 900.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.937, 0.914, 0.969, 1)
+theme_override_fonts/font = ExtResource("7_title")
+theme_override_font_sizes/font_size = 80
+text = "PLATFORM MENU"
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 84.0
+offset_top = 112.0
+offset_right = 900.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "One sheet, three platform rules. Pick one to run it."
 
 [node name="AndroidRow" type="ColorRect" parent="."]
-offset_left = 80
-offset_top = 80
-offset_right = 520
-offset_bottom = 180
+offset_left = 80.0
+offset_top = 190.0
+offset_right = 560.0
+offset_bottom = 290.0
+mouse_filter = 2
+color = Color(0.18, 0.145, 0.278, 1)
+
+[node name="Bar" type="ColorRect" parent="AndroidRow"]
+offset_right = 6.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Icon" type="Node2D" parent="AndroidRow"]
+position = Vector2(52, 50)
+script = ExtResource("3_icon")
+kind = "android"
 
 [node name="AndroidLabel" type="Label" parent="AndroidRow"]
-offset_left = 16
-offset_top = 28
-offset_right = 400
-offset_bottom = 70
+offset_left = 96.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.937, 0.914, 0.969, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
 text = "Android"
 
+[node name="Rule" type="Label" parent="AndroidRow"]
+offset_left = 98.0
+offset_top = 56.0
+offset_right = 420.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "status bar top >= 48"
+
+[node name="Arrow" type="Label" parent="AndroidRow"]
+offset_left = 430.0
+offset_top = 22.0
+offset_right = 470.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
+text = ">"
+
 [node name="IosRow" type="ColorRect" parent="."]
-offset_left = 80
-offset_top = 200
-offset_right = 520
-offset_bottom = 300
+offset_left = 80.0
+offset_top = 310.0
+offset_right = 560.0
+offset_bottom = 410.0
+mouse_filter = 2
+color = Color(0.18, 0.145, 0.278, 1)
+
+[node name="Bar" type="ColorRect" parent="IosRow"]
+offset_right = 6.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Icon" type="Node2D" parent="IosRow"]
+position = Vector2(52, 50)
+script = ExtResource("3_icon")
+kind = "ios"
 
 [node name="IosLabel" type="Label" parent="IosRow"]
-offset_left = 16
-offset_top = 28
-offset_right = 400
-offset_bottom = 70
+offset_left = 96.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.937, 0.914, 0.969, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
 text = "iOS"
 
+[node name="Rule" type="Label" parent="IosRow"]
+offset_left = 98.0
+offset_top = 56.0
+offset_right = 420.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "notch top >= 62"
+
+[node name="Arrow" type="Label" parent="IosRow"]
+offset_left = 430.0
+offset_top = 22.0
+offset_right = 470.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
+text = ">"
+
 [node name="WebRow" type="ColorRect" parent="."]
-offset_left = 80
-offset_top = 320
-offset_right = 520
-offset_bottom = 420
+offset_left = 80.0
+offset_top = 430.0
+offset_right = 560.0
+offset_bottom = 530.0
+mouse_filter = 2
+color = Color(0.18, 0.145, 0.278, 1)
+
+[node name="Bar" type="ColorRect" parent="WebRow"]
+offset_right = 6.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Icon" type="Node2D" parent="WebRow"]
+position = Vector2(52, 50)
+script = ExtResource("3_icon")
+kind = "web"
 
 [node name="WebLabel" type="Label" parent="WebRow"]
-offset_left = 16
-offset_top = 28
-offset_right = 400
-offset_bottom = 70
+offset_left = 96.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.937, 0.914, 0.969, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
 text = "Web"
+
+[node name="Rule" type="Label" parent="WebRow"]
+offset_left = 98.0
+offset_top = 56.0
+offset_right = 420.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "page must have focus"
+
+[node name="Arrow" type="Label" parent="WebRow"]
+offset_left = 430.0
+offset_top = 22.0
+offset_right = 470.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
+text = ">"
+
+[node name="Stage" type="ColorRect" parent="."]
+offset_left = 640.0
+offset_top = 130.0
+offset_right = 1200.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.106, 0.082, 0.165, 0.85)
+
+[node name="StageTitle" type="Label" parent="."]
+offset_left = 640.0
+offset_top = 136.0
+offset_right = 1200.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "status bar top >= 48"
+horizontal_alignment = 1
+
+[node name="Preview" type="Node2D" parent="."]
+position = Vector2(740, 180)
+scale = Vector2(1, 1)
+script = ExtResource("4_mock")
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 640.0
+offset_right = 900.0
+offset_bottom = 676.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "W / S move    F or click open    Esc pause"
+
+[node name="MadeWith" type="Label" parent="."]
+offset_left = 860.0
+offset_top = 640.0
+offset_right = 1200.0
+offset_bottom = 676.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Veil" type="CanvasLayer" parent="."]
+script = ExtResource("5_veil")
