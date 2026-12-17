@@ -1,30 +1,93 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/board.gd" id="1_board"]
+[ext_resource type="Script" path="res://scripts/backdrop.gd" id="2_backdrop"]
+[ext_resource type="Script" path="res://scripts/platform_icon.gd" id="3_icon"]
+[ext_resource type="Script" path="res://scripts/device_mock.gd" id="4_mock"]
+[ext_resource type="Script" path="res://scripts/veil.gd" id="5_veil"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="6_body"]
+[ext_resource type="FontFile" path="res://assets/font_monogram/monogram.ttf" id="7_title"]
 
 [node name="Board" type="Node2D"]
 script = ExtResource("1_board")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
 
-[node name="Field" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
-color = Color(0.1, 0.14, 0.16, 1)
+[node name="Field" type="Node2D" parent="."]
+script = ExtResource("2_backdrop")
+
+[node name="Icon" type="Node2D" parent="."]
+position = Vector2(110, 72)
+script = ExtResource("3_icon")
 
 [node name="Caption" type="Label" parent="."]
-offset_left = 80
-offset_top = 80
-offset_right = 640
-offset_bottom = 140
+offset_left = 150.0
+offset_top = 28.0
+offset_right = 1200.0
+offset_bottom = 108.0
+theme_override_colors/font_color = Color(0.937, 0.914, 0.969, 1)
+theme_override_fonts/font = ExtResource("7_title")
+theme_override_font_sizes/font_size = 80
+uppercase = true
+
+[node name="RuleLine" type="Label" parent="."]
+offset_left = 154.0
+offset_top = 100.0
+offset_right = 1200.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+
+[node name="KeptMock" type="Node2D" parent="."]
+position = Vector2(200, 150)
+script = ExtResource("4_mock")
+
+[node name="DeniedMock" type="Node2D" parent="."]
+position = Vector2(720, 150)
+script = ExtResource("4_mock")
 
 [node name="PassLine" type="Label" parent="."]
-offset_left = 80
-offset_top = 160
-offset_right = 640
-offset_bottom = 220
+offset_left = 200.0
+offset_top = 556.0
+offset_right = 560.0
+offset_bottom = 608.0
+theme_override_colors/font_color = Color(0.31, 0.82, 0.545, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
 
 [node name="RejectLine" type="Label" parent="."]
-offset_left = 80
-offset_top = 240
-offset_right = 640
-offset_bottom = 300
+offset_left = 720.0
+offset_top = 556.0
+offset_right = 1080.0
+offset_bottom = 608.0
+theme_override_colors/font_color = Color(1, 0.365, 0.451, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 80.0
+offset_top = 640.0
+offset_right = 900.0
+offset_bottom = 676.0
+theme_override_colors/font_color = Color(0.604, 0.553, 0.722, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "F or click: back to the sheet    Esc pause"
+
+[node name="MadeWith" type="Label" parent="."]
+offset_left = 860.0
+offset_top = 640.0
+offset_right = 1200.0
+offset_bottom = 676.0
+theme_override_colors/font_color = Color(0.678, 0.255, 0.871, 1)
+theme_override_fonts/font = ExtResource("6_body")
+theme_override_font_sizes/font_size = 32
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Veil" type="CanvasLayer" parent="."]
+script = ExtResource("5_veil")
